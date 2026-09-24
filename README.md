@@ -1,6 +1,41 @@
 # API-MARKET MCP Server
 
-## About
+## Hosted OAuth gateway (recommended)
+
+[Connect API.market to your AI app](https://api.market/mcp) through the hosted Streamable HTTP endpoint:
+
+```text
+https://api.market/api/mcp/gateway
+```
+
+The hosted gateway supports OAuth (recommended) or an API key. It lets agents discover and call APIs for image and video generation, web search, maps, data, and more. The live setup page advertises 580+ APIs; catalog availability changes over time. Free tiers and paid plans vary by API, and connecting with OAuth does not remove subscriptions or usage charges.
+
+### OAuth setup
+
+- **Claude:** add a custom connector using the endpoint above. Use automatic OAuth and leave optional client credentials blank.
+- **Codex:** run `codex mcp add api-market --url https://api.market/api/mcp/gateway`, then `codex mcp login api-market`.
+- **Claude Code:** run `claude mcp add --transport http api-market https://api.market/api/mcp/gateway`, then authenticate through `/mcp`.
+- **Cursor:** add the configuration below to your MCP configuration, preserving other servers, then authenticate in MCP settings.
+
+```json
+{
+  "mcpServers": {
+    "api-market": {
+      "url": "https://api.market/api/mcp/gateway"
+    }
+  }
+}
+```
+
+See the [current setup guide](https://api.market/mcp) for ChatGPT, VS Code, API-key setup, and client-specific account requirements. Review requested permissions and tool actions; access can be revoked in [Connected Apps](https://api.market/account/connected-apps).
+
+### About the code in this repository
+
+This repository contains the earlier **local npm implementation**, not the source code of the hosted gateway. The local installation and development instructions below remain available for that implementation. Hosted gateway and local package versions are separate.
+
+---
+
+## About the local implementation
 A Model Context Protocol (MCP) server that exposes API-Market's endpoints as MCP resources. This server allows Large Language Models to discover and interact with APIs defined by OpenAPI specifications through the MCP protocol.  
 This repository provides access to the APIs available at [API.market](https://api.market/). The tool is free to use and allows agents to communicate freely with all available APIs, making it super powerful. With over **200+ APIs** available at [API.market](https://api.market/), you can leverage a wide range of functionalities.
 
