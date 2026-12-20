@@ -12,10 +12,10 @@ The hosted gateway supports OAuth (recommended) or an API key. It lets agents di
 
 ### OAuth setup
 
-- **Claude:** add a custom connector using the endpoint above. Use automatic OAuth and leave optional client credentials blank.
+- **Claude:** in Claude web or Desktop, open **Customize → Connectors → + → Add custom connector** and paste the endpoint above. Use automatic OAuth and leave optional client credentials blank. Team and Enterprise owners add it first under **Organization settings → Connectors → Add → Custom → Web**. See [Claude's custom connector guide](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp).
 - **Codex:** run `codex mcp add api-market --url https://api.market/api/mcp/gateway`, then `codex mcp login api-market`.
 - **Claude Code:** run `claude mcp add --transport http api-market https://api.market/api/mcp/gateway`, then authenticate through `/mcp`.
-- **Cursor:** add the configuration below to your MCP configuration, preserving other servers, then authenticate in MCP settings.
+- **Cursor:** merge the configuration below into `~/.cursor/mcp.json` (global) or `.cursor/mcp.json` (project), keeping other servers. Then open **Customize → MCPs** (**MCP settings** in older versions) and authenticate `api-market`. See [Cursor's MCP docs](https://cursor.com/docs/mcp).
 
 ```json
 {
@@ -37,7 +37,7 @@ This repository contains the earlier **local npm implementation**, not the sourc
 
 ## About the local implementation
 A Model Context Protocol (MCP) server that exposes API-Market's endpoints as MCP resources. This server allows Large Language Models to discover and interact with APIs defined by OpenAPI specifications through the MCP protocol.  
-This repository provides access to the APIs available at [API.market](https://api.market/). It lets agents call the APIs in the [API.market](https://api.market/) catalog. Each API keeps its own free tier or paid plan.
+By default it loads only the OpenAPI specs listed in `modified_files.txt`, a small fixed subset of the [API.market](https://api.market/) catalog shown under [List of APIs in this MCP](#list-of-apis-in-this-mcp). Pass `--openapi-spec` or set `OPENAPI_SPEC_PATH` to load a different list of spec files. Use the hosted gateway above to reach the full catalog. Each API keeps its own free tier or paid plan.
 
 ## Quick Start
 
