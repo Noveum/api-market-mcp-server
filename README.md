@@ -1,8 +1,43 @@
 # API-MARKET MCP Server
 
-## About
+## Hosted OAuth gateway (recommended)
+
+[Connect API.market to your AI app](https://api.market/mcp) through the hosted Streamable HTTP endpoint:
+
+```text
+https://api.market/api/mcp/gateway
+```
+
+The hosted gateway supports OAuth (recommended) or an API key. It lets agents discover and call APIs for image and video generation, web search, maps, data, and more. The [setup page](https://api.market/mcp) shows the current catalog size. Free tiers and paid plans vary by API, and connecting with OAuth does not remove subscriptions or usage charges.
+
+### OAuth setup
+
+- **Claude:** in Claude web or Desktop, open **Customize → Connectors → + → Add custom connector** and paste the endpoint above. Use automatic OAuth and leave optional client credentials blank. Team and Enterprise owners add it first under **Organization settings → Connectors → Add → Custom → Web**. See [Claude's custom connector guide](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp).
+- **Codex:** run `codex mcp add api-market --url https://api.market/api/mcp/gateway`, then `codex mcp login api-market`.
+- **Claude Code:** run `claude mcp add --transport http api-market https://api.market/api/mcp/gateway`, then authenticate through `/mcp`.
+- **Cursor:** merge the configuration below into `~/.cursor/mcp.json` (global) or `.cursor/mcp.json` (project), keeping other servers. Then open **Customize → MCPs** (**MCP settings** in older versions) and authenticate `api-market`. See [Cursor's MCP docs](https://cursor.com/docs/mcp).
+
+```json
+{
+  "mcpServers": {
+    "api-market": {
+      "url": "https://api.market/api/mcp/gateway"
+    }
+  }
+}
+```
+
+See the [current setup guide](https://api.market/mcp) for ChatGPT, VS Code, API-key setup, and client-specific account requirements. Review requested permissions and tool actions; access can be revoked in [Connected Apps](https://api.market/account/connected-apps).
+
+### About the code in this repository
+
+This repository contains the earlier **local npm implementation**, not the source code of the hosted gateway. The local installation and development instructions below remain available for that implementation. Hosted gateway and local package versions are separate.
+
+---
+
+## About the local implementation
 A Model Context Protocol (MCP) server that exposes API-Market's endpoints as MCP resources. This server allows Large Language Models to discover and interact with APIs defined by OpenAPI specifications through the MCP protocol.  
-This repository provides access to the APIs available at [API.market](https://api.market/). The tool is free to use and allows agents to communicate freely with all available APIs, making it super powerful. With over **200+ APIs** available at [API.market](https://api.market/), you can leverage a wide range of functionalities.
+By default it loads only the OpenAPI specs listed in `modified_files.txt`, a small fixed subset of the [API.market](https://api.market/) catalog shown under [List of APIs in this MCP](#list-of-apis-in-this-mcp). Pass `--openapi-spec` or set `OPENAPI_SPEC_PATH` to load a different list of spec files. Use the hosted gateway above to reach the full catalog. Each API keeps its own free tier or paid plan.
 
 ## Quick Start
 
